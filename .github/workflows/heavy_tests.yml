@@ -40,6 +40,7 @@ concurrency:
 jobs:
   main_job:
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     env:
       NIGHTLY_BUILD_FLAGS: >-
         ${{ (github.event_name != 'workflow_dispatch' || inputs.run_valgrind == true)
@@ -94,6 +95,7 @@ jobs:
   
   linux_build_with_emscripten:
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
 
     strategy:
       matrix:
